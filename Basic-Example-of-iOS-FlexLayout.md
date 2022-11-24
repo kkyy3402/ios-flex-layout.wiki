@@ -43,6 +43,46 @@ init() {
 ### row로 구성되는 container 예제
 > self.rootFlexContainer.flex.direction(.row).define { }
 
+## container 꾸미기
+
+### padding 주기
+아래와 같이 간단하게 padding을 세팅할 수 있다. 
+```swift
+self.rootFlexContainer.flex.padding(12).define { }
+self.rootFlexContainer.flex.paddingTop(12).define { }
+self.rootFlexContainer.flex.paddingVertical(20).define { }
+```
+
+### grow(flex) 주기
+아래와 같이 grow(flex)를 세팅할 수 있다. 
+css와 마찬가지로 flex를 통해, 각 컴포넌트가 차지하는 비율이 변경된다.
+```swift
+self.rootFlexContainer.flex.define { (flex) in
+            
+    flex.addItem(self.label).grow(1)
+    flex.addItem(self.label2).grow(1)
+} 
+
+self.rootFlexContainer.pin.all()
+self.rootFlexContainer.flex.layout()
+```
+
+### layoutMode 
+layoutMode는 child가 부모 container의 width, height 안에서 어떻게 동작하는지를 결정한다.
+```swift
+self.rootFlexContainer.flex.layout() = self.rootFlexContainer.flex.layout(mode: .fitContainer) //default
+```
+
+- fitContainer : 부모 view의 높이, 너비 둘다 사용
+- adjustHeight : 부모 view의 높이만 사용
+- adjustWidth : 부모 view의 너비만 사용
+
+### 결론 
+FlexLayout 라이브러리는 css의 flexLayout을 swift에서 거의 동일하게 사용이 가능하도록 도와주어, 
+Swift에서 UI를 손쉽게 사용할 수 있는 라이브러리이다.
+
+UIKit을 사용한 기존의 SnapKit보다 러닝커브 측면이나, 
+코드의 간결성, 성능 측면에서 상당한 이점이 있는 것으로 보여 차기 프로젝트에서 적극적으로 도입해보고자 한다.
 
 출처 
 1. https://green1229.tistory.com/242
