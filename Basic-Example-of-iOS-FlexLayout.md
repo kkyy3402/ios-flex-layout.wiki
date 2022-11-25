@@ -18,7 +18,7 @@ PinLayout은 절대좌표 지정방식, FlexLayout은 Row/Column의 조합으로
 
 ### FlexLayout의 기본적인 사용 방법
 1. UI Component들이 add되는 Container를 define한다.
-2. 
+2. Container를 Layout한다. 
 
 ### 1. Setup Container 
 
@@ -38,10 +38,14 @@ init() {
 ```
 
 ### column로 구성되는 container 예제
-> self.rootFlexContainer.flex.direction(.column).define { }
+```swift
+self.rootFlexContainer.flex.direction(.column).define { }
+```
 
 ### row로 구성되는 container 예제
-> self.rootFlexContainer.flex.direction(.row).define { }
+```swift
+self.rootFlexContainer.flex.direction(.row).define { }
+```
 
 ## container 꾸미기
 
